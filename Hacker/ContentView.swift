@@ -8,13 +8,20 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @ObservedObject var networkManager = NetworkManager()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            //for every post in array of posts...
+            List(networkManager.posts) { post in
+                Text(post.title)
+            }
+            .navigationBarTitle("HACKER NEWS")
         }
+        .onAppear(perform: {
+            self.networkManager.fetchData()
+        })
         .padding()
     }
 }
@@ -22,3 +29,4 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
+
